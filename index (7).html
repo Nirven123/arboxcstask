@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>משימת גיוס – נציג/ת שירות לקוחות | Arbox</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230C1838'/><text x='50' y='70' font-family='Arial' font-weight='700' font-size='64' fill='white' text-anchor='middle'>a</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#16233F; --muted:#5B6782; --line:#DCE2EC;
+  --brand:#1F4FD8; --brand-ink:#FFFFFF; --soft:#E8EEFB; --ok:#17885B; --ok-soft:#E3F4EC;
+  --warn:#A8640F; --warn-soft:#FBF0E1; --danger:#B4232F; --danger-soft:#FBE9EB; --field:#FBFCFE;
+  --navy:#0C1838; --on-navy:#FFFFFF; --on-navy-muted:#B4C0E0; --navy-line:rgba(255,255,255,.22); --logo-filter:none;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1524; --surface:#161E31; --ink:#E6EBF5; --muted:#9AA6BF; --line:#2A3550;
+    --brand:#7B9BFF; --brand-ink:#0B1020; --soft:#1D2843; --ok:#46C38F; --ok-soft:#143326;
+    --warn:#E3A452; --warn-soft:#3A2A14; --danger:#F07882; --danger-soft:#3A1A20; --field:#121A2B;
+    --navy:#070E24; --on-navy:#FFFFFF; --on-navy-muted:#9FB0DA; --navy-line:rgba(255,255,255,.18); --logo-filter:brightness(0) invert(1);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1524; --surface:#161E31; --ink:#E6EBF5; --muted:#9AA6BF; --line:#2A3550;
+  --brand:#7B9BFF; --brand-ink:#0B1020; --soft:#1D2843; --ok:#46C38F; --ok-soft:#143326;
+  --warn:#E3A452; --warn-soft:#3A2A14; --danger:#F07882; --danger-soft:#3A1A20; --field:#121A2B;
+  --navy:#070E24; --on-navy:#FFFFFF; --on-navy-muted:#9FB0DA; --navy-line:rgba(255,255,255,.18); --logo-filter:brightness(0) invert(1);
+  color-scheme: dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Hebrew","Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+a{color:var(--brand)}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;text-decoration:none;color:var(--ink)}
+.logo img{height:26px;width:auto;display:block;filter:var(--logo-filter)}
+.logo .wordmark{display:none;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.logo.noimg img{display:none}
+.logo.noimg .wordmark{display:block}
+.top .divider{width:1px;height:20px;background:var(--line)}
+.top .title{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .spacer{flex:1}
+.prog{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.prog b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .35s ease}
+
+/* page */
+main{max-width:760px;margin:0 auto;padding:8px 20px 90px}
+.hero{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto auto -55% -8%;width:560px;height:560px;border-radius:50%;background:radial-gradient(closest-side,rgba(31,79,216,.55),transparent);pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:52px 20px 56px}
+.hero .kicker{display:inline-block;color:var(--on-navy-muted);font-size:15px;margin:0 0 12px}
+.hero h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;margin:0 0 16px;font-weight:700;letter-spacing:-.02em;max-width:16ch}
+.hero p{margin:0 0 10px;color:var(--on-navy-muted);max-width:58ch;font-size:16.5px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.facts li{border:1px solid var(--navy-line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--on-navy-muted)}
+.facts li b{font-weight:600;color:var(--on-navy)}
+.foot{background:var(--navy);color:var(--on-navy-muted);font-size:13.5px}
+.foot-in{max-width:760px;margin:0 auto;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot img{height:20px;width:auto;filter:brightness(0) invert(1);opacity:.9;display:block}
+.foot a{color:var(--on-navy-muted)}
+
+.part{margin-top:52px}
+.part-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.part-head h2{font-size:22px;margin:0;font-weight:700}
+.part-head .count{color:var(--muted);font-size:14px}
+.part > .lead{color:var(--muted);margin:0 0 20px;max-width:62ch}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f label{font-size:14px;font-weight:500}
+.req{color:var(--danger)}
+.opt{color:var(--muted);font-weight:400;font-size:13px}
+input[type=text],input[type=email],input[type=tel],textarea{
+  width:100%;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:10px 12px;min-height:44px;transition:border-color .15s}
+input:hover,textarea:hover{border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+input:focus,textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--soft)}
+textarea{min-height:128px;resize:vertical;line-height:1.6}
+
+/* questions */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px;margin-bottom:14px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 14px}
+.q .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brand);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.q.done .num{background:var(--ok-soft);color:var(--ok)}
+.q .body{min-width:0}
+.q h3{font-size:17px;line-height:1.45;margin:2px 0 4px;font-weight:600}
+.q .hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);margin-top:6px}
+.q.invalid{border-color:var(--danger)}
+.q.invalid .err{display:block}
+.err{display:none;color:var(--danger);font-size:13.5px;margin-top:8px}
+
+/* finance info */
+.info{background:var(--soft);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.info p{margin:0 0 10px}
+.info ol{margin:0;padding-inline-start:20px}
+.info li{margin-bottom:8px}
+.info li:last-child{margin-bottom:0}
+.playlist{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font-weight:600;text-decoration:none}
+.playlist:hover{text-decoration:underline}
+.playlist svg{flex:none}
+
+/* ticket triage */
+.tickets{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ticket{border:1px solid var(--line);border-radius:10px;background:var(--field);padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.ticket.moved{animation:pulse .6s ease}
+@keyframes pulse{0%{background:var(--soft)}100%{background:var(--field)}}
+.ticket .pos{font-size:22px;font-weight:700;color:var(--brand);line-height:1.2;min-width:1.2em;text-align:center;font-variant-numeric:tabular-nums}
+.ticket .txt{font-weight:500;line-height:1.5}
+.ticket .tag{display:inline-block;font-size:12px;color:var(--muted);margin-top:2px}
+.ticket .moves{display:flex;gap:4px}
+.mv{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.mv:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+.mv:disabled{opacity:.35;cursor:default}
+.ticket textarea{grid-column:2 / -1;min-height:84px;margin-top:8px;background:var(--surface)}
+.triage-hint{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px;margin:0 0 10px}
+
+/* choice */
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--field);transition:border-color .15s,background .15s}
+.choice:hover{border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
+.choice input{margin:4px 0 0;accent-color:var(--brand);width:18px;height:18px;flex:none}
+.choice:has(input:checked){border-color:var(--brand);background:var(--soft)}
+
+/* submit */
+.submit{margin-top:40px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.btn{border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);border-radius:10px;padding:14px 28px;font-weight:600;font-size:16px;cursor:pointer;min-width:200px}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.55;cursor:progress}
+.saved{color:var(--muted);font-size:13.5px}
+.alert{display:none;background:var(--danger-soft);color:var(--danger);border-radius:10px;padding:12px 16px;font-size:14.5px;width:100%}
+.alert.show{display:block}
+
+/* done */
+.done-screen{display:none;text-align:center;padding:80px 20px}
+.done-screen .check{width:72px;height:72px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;margin:0 auto 22px}
+.done-screen h2{font-size:30px;margin:0 0 10px}
+.done-screen p{color:var(--muted);margin:0 auto;max-width:44ch}
+body.sent main .form-wrap,body.sent .hero{display:none}
+body.sent .done-screen{display:block}
+body.sent .prog{visibility:hidden}
+
+@media (max-width:560px){
+  .top .title,.top .divider{display:none}
+  .hero-in{padding:38px 20px 42px}
+  .q{grid-template-columns:1fr;padding:18px}
+  .q .num{margin-bottom:10px}
+  .ticket{grid-template-columns:auto minmax(0,1fr)}
+  .ticket .moves{grid-column:1 / -1;justify-content:flex-start;order:3}
+  .ticket textarea{grid-column:1 / -1;order:4}
+  .panel{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="https://www.arboxapp.com" target="_blank" rel="noopener" aria-label="Arbox">
+      <img src="https://cdn.prod.website-files.com/61f6a1f670934e0e7154884e/69fc53854ab0824ca8b8ae24_Arbox_Logo_RGB_Arbox_Logo_RGB_Dark_Blue.png" alt="Arbox" onerror="this.parentNode.classList.add('noimg')">
+      <span class="wordmark">arbox</span>
+    </a>
+    <span class="divider" aria-hidden="true"></span>
+    <div class="title">משימת גיוס – שירות לקוחות</div>
+    <div class="spacer"></div>
+    <div class="prog" aria-live="polite"><b id="progNum">0</b> מתוך <span id="progTotal">11</span> שאלות</div>
+  </div>
+  <div class="bar"><i id="progBar"></i></div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="kicker">גיוס לצוות שירות הלקוחות של Arbox</span>
+    <h1>משימת גיוס לנציג/ת שירות לקוחות</h1>
+    <p>המשימה נועדה לתת לנו הצצה ליכולות השירותיות שלך, לאופן החשיבה שלך ולהתנסחות. אנחנו לא מחפשים תשובות מושלמות, אלא לראות איך את/ה ניגש/ת למצבים שונים.</p>
+    <ul class="facts">
+      <li><b>כ־30 דקות</b> משך המשימה</li>
+      <li><b>3–6 משפטים</b> לכל שאלה מספיקים</li>
+      <li><b>שמירה אוטומטית</b> אפשר לסגור ולחזור</li>
+    </ul>
+  </div>
+</section>
+
+<main>
+<div class="form-wrap">
+
+
+  <form id="form" novalidate>
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <!-- details -->
+    <section class="part" id="part-details">
+      <div class="part-head"><h2>פרטים אישיים</h2></div>
+      <div class="panel details">
+        <div class="f">
+          <label for="name">שם מלא <span class="req">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="f">
+          <label for="email">אימייל <span class="req">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" dir="ltr" required>
+        </div>
+        <div class="f">
+          <label for="phone">טלפון <span class="opt">(רשות)</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" dir="ltr">
+        </div>
+      </div>
+      <div class="alert" id="detailsErr" style="margin-top:10px">חסרים שם מלא או כתובת אימייל תקינה.</div>
+    </section>
+
+    <!-- part 1 -->
+    <section class="part" id="part-service">
+      <div class="part-head"><h2>חלק א׳: שירות וחשיבה</h2><span class="count">6 שאלות</span></div>
+      <p class="lead">ענו בכנות ובמילים שלכם. דוגמאות אמיתיות מהניסיון שלכם שוות יותר מתשובות כלליות.</p>
+
+      <div class="q" data-q="q1">
+        <div class="num">1</div>
+        <div class="body">
+          <h3><label for="q1">איך היית מתמודד/ת עם לקוח שמתעקש לקבל פתרון מיידי, אבל הבעיה דורשת זמן?</label></h3>
+          <textarea id="q1" name="q1" required></textarea>
+          <div class="meta"><span class="cc"></span></div>
+          <div class="err">זו שאלת חובה.</div>
+        </div>
+      </div>
+
+      <div class="q" data-q="q2">
+        <div class="num">2</div>
+        <div class="body">
+          <h3><label for="q2">ספר/י על מקרה שבו נתת שירות ללקוח מתוסכל או כועס.</label></h3>
+          <p class="hint">איך ניגשת לסיטואציה? מה הייתה התוצאה?</p>
+          <textarea id="q2" name="q2" required></textarea>
+          <div class="meta"><span class="cc"></span></div>
+          <div class="err">זו שאלת חובה.</div>
+        </div>
+      </div>
+
+      <div class="q" data-q="q3">
+        <div class="num">3</div>
+        <div class="body">
+          <h3><label for="q3">בסביבת סטארטאפ סדרי עדיפויות משתנים לעיתים קרובות. איך את/ה מתמודד/ת עם שינויים כאלה?</label></h3>
+          <textarea id="q3" name="q3" required></textarea>
+          <div class="meta"><span class="cc"></span></div>
+          <div class="err">זו שאלת חובה.</div>
+        </div>
+      </div>
+
+      <div class="q" data-q="q4">
+        <div class="num">4</div>
+        <div class="body">
+          <h3>ארבע פניות נכנסו יחד. באיזה סדר היית עונה, ואיך היית מטפל/ת בכל אחת?</h3>
+          <p class="triage-hint">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg>
+            סדרו את הפניות עם החצים (הראשונה למעלה) וכתבו בקצרה איך הייתם מטפלים בכל אחת.
+          </p>
+          <ol class="tickets" id="tickets"></ol>
+          <div class="err">יש לכתוב איך היית מטפל/ת בכל אחת מארבע הפניות.</div>
+        </div>
+      </div>
+
+      <div class="q" data-q="q5">
+        <div class="num">5</div>
+        <div class="body">
+          <h3><label for="q5">תאר/י מצב שבו למדת במהירות מערכת או טכנולוגיה חדשה. איך עשית את זה?</label></h3>
+          <textarea id="q5" name="q5" required></textarea>
+          <div class="meta"><span class="cc"></span></div>
+          <div class="err">זו שאלת חובה.</div>
+        </div>
+      </div>
+
+      <div class="q" data-q="q6">
+        <div class="num">6</div>
+        <div class="body">
+          <h3><label for="q6">נציג אחר בצוות ענה ללקוח תשובה לא נכונה ואת/ה שם/ה לב לכך. מה תעשה/י?</label></h3>
+          <textarea id="q6" name="q6" required></textarea>
+          <div class="meta"><span class="cc"></span></div>
+          <div class="err">זו שאלת חובה.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- part 2 -->
+    <section class="part" id="part-finance">
+      <div class="part-head"><h2>חלק ב׳: הבנה פיננסית</h2><span class="count">5 שאלות</span></div>
+      <p class="lead">גם כאן אנחנו לא מחפשים תשובות מדויקות, אלא להבין את רמת ההבנה שלך בנושא.</p>
+
+      <div class="info">
+        <p><b>שני דברים שחשוב לדעת לפני שעונים:</b></p>
+        <ol>
+          <li>לקוחות Arbox עובדים עם מערכת להפקת מסמכים חשבונאיים מבית Arbox, ‏Arbox Invoice. כל המסמכים מופקים בתוך המערכת בלבד ולא במערכות חיצוניות.</li>
+          <li>ל־Arbox יש מדריכים מצולמים רבים שמסבירים איך להפיק את המסמכים האלה במערכת. מומלץ להיעזר בהם בחלק הזה.<br>
+            <a class="playlist" href="https://youtube.com/playlist?list=PLgiM3C_OmGmI32h3JxiLxmjT4i71W-GEX&si=tNHnKfbrUN8pALgB" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              לרשימת המדריכים ביוטיוב
+            </a>
+          </li>
+        </ol>
+      </div>
+
+      <div class="q" data-q="q7">
+        <div class="num">7</div>
+        <div class="body">
+          <h3><label for="q7">למה משמש מסמך מסוג ״הצעת מחיר״?</label></h3>
+          <textarea id="q7" name="q7" required></textarea>
+          <div class="meta"><span class="cc"></span></div>
+          <div class="err">זו שאלת חובה.</div>
+        </div>
+      </div>
+
+      <div class="q" data-q="q8">
+        <div class="num">8</div>
+        <div class="body">
+          <h3><label for="q8">מה המשמעות של אימות מול רשות המסים ושל מספר הקצאה?</label></h3>
+          <textarea id="q8" name="q8" required></textarea>
+          <div class="meta"><span class="cc"></span></div>
+          <div class="err">זו שאלת חובה.</div>
+        </div>
+      </div>
+
+      <div class="q" data-q="q9">
+        <div class="num">9</div>
+        <div class="body">
+          <h3><label for="q9">איך מפיקים חשבונית מס קבלה מתוך מערכת Arbox?</label></h3>
+          <textarea id="q9" name="q9" required></textarea>
+          <div class="meta"><span class="cc"></span></div>
+          <div class="err">זו שאלת חובה.</div>
+        </div>
+      </div>
+
+      <div class="q" data-q="q10">
+        <div class="num">10</div>
+        <div class="body">
+          <h3><label for="q10">אילו סוגי עוסקים ברמה החשבונאית את/ה מכיר/ה?</label></h3>
+          <p class="hint">כתבו באופן חופשי.</p>
+          <textarea id="q10" name="q10" required></textarea>
+          <div class="meta"><span class="cc"></span></div>
+          <div class="err">זו שאלת חובה.</div>
+        </div>
+      </div>
+
+      <div class="q" data-q="q11">
+        <div class="num">11</div>
+        <div class="body">
+          <h3 id="q11-label">אילו סוגי מסמכים עוסק פטור יכול או צריך להפיק על קבלת תשלום?</h3>
+          <div class="choices" role="radiogroup" aria-labelledby="q11-label">
+            <label class="choice"><input type="radio" name="q11" value="חשבונית מס קבלה, קבלה מחשבונית מס"><span>חשבונית מס קבלה, קבלה מחשבונית מס</span></label>
+            <label class="choice"><input type="radio" name="q11" value="קבלה, חשבון עסקה"><span>קבלה, חשבון עסקה</span></label>
+            <label class="choice"><input type="radio" name="q11" value="הצעת מחיר"><span>הצעת מחיר</span></label>
+            <label class="choice"><input type="radio" name="q11" value="קבלה, חשבונית מס, חשבונית מס קבלה, קבלה מחשבונית מס, הצעת מחיר, חשבון עסקה"><span>קבלה, חשבונית מס, חשבונית מס קבלה, קבלה מחשבונית מס, הצעת מחיר, חשבון עסקה</span></label>
+          </div>
+          <div class="err">יש לבחור תשובה.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="submit">
+      <div class="alert" id="sendErr"></div>
+      <button type="submit" class="btn" id="sendBtn">שליחת התשובות</button>
+      <span class="saved" id="saved">התשובות נשמרות אוטומטית בדפדפן הזה עד השליחה.</span>
+    </div>
+  </form>
+</div>
+
+<section class="done-screen" aria-live="polite">
+  <div class="check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+  <h2>התשובות נשלחו</h2>
+  <p id="doneMsg">תודה על הזמן וההשקעה. נעבור על התשובות ונחזור אליך בהקדם.</p>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <img src="https://cdn.prod.website-files.com/61f6a1f670934e0e7154884e/69fc53854ab0824ca8b8ae24_Arbox_Logo_RGB_Arbox_Logo_RGB_Dark_Blue.png" alt="Arbox" onerror="this.style.display='none'">
+    <span>שאלות על המשימה? <a href="mailto:bars@arboxapp.com">bars@arboxapp.com</a></span>
+  </div>
+</footer>
+
+<script>
+/* ===== הגדרות ===== */
+// כתובת ה־Web App של Google Apps Script (נגמרת ב־/exec). כל הגשה נשמרת בגיליון ונשלח מייל ל־bars@arboxapp.com.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwuffY_p4f-aMWPBbHoIajsbc3n46cRZ9dj85VrULo5tMR5dIV1ll6RSpe7TdeJkCwnCg/exec";
+const STORE_KEY = "arbox-cs-task-v1";
+
+const QUESTIONS = {
+  q1: "1. לקוח שמתעקש על פתרון מיידי",
+  q2: "2. לקוח מתוסכל או כועס – מקרה מהניסיון",
+  q3: "3. שינויי סדרי עדיפויות בסטארטאפ",
+  q5: "5. למידה מהירה של מערכת חדשה",
+  q6: "6. נציג אחר ענה תשובה לא נכונה",
+  q7: "7. למה משמשת הצעת מחיר",
+  q8: "8. אימות מול רשות המסים ומספר הקצאה",
+  q9: "9. הפקת חשבונית מס קבלה ב־Arbox",
+  q10: "10. סוגי עוסקים",
+  q11: "11. מסמכים שעוסק פטור מפיק על תשלום"
+};
+const TICKETS = {
+  a: { text: "משתמש קצה שואל עם איזה מייל הוא רשום במערכת.", tag: "פנייה 1" },
+  b: { text: "לקוחה לא מצליחה לפתוח יומן שיעורים חדש באפליקציה.", tag: "פנייה 2" },
+  c: { text: "לקוח כותב שהמערכת חייבה את המנויים שלו פעמיים על אותה רכישה.", tag: "פנייה 3" },
+  d: { text: "לקוח מתעניין בשירות חדש ורוצה לשמוע עליו עוד.", tag: "פנייה 4" }
+};
+const TICKET_NUM = { a: 1, b: 2, c: 3, d: 4 };
+
+/* ===== state ===== */
+const form = document.getElementById("form");
+let state = { order: ["a","b","c","d"], tickets: {a:"",b:"",c:"",d:""}, fields: {}, startedAt: null };
+
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){ const s = JSON.parse(raw); state = Object.assign(state, s); }
+  }catch(e){}
+}
+let saveTimer;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }, 250);
+}
+
+/* ===== tickets ===== */
+const list = document.getElementById("tickets");
+const up = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>';
+const down = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+
+function renderTickets(movedId, focusDir){
+  list.innerHTML = "";
+  state.order.forEach((id, i)=>{
+    const t = TICKETS[id];
+    const li = document.createElement("li");
+    li.className = "ticket" + (id === movedId ? " moved" : "");
+    li.innerHTML = `
+      <div class="pos" aria-hidden="true">${i+1}</div>
+      <div><div class="txt">${t.text}</div><span class="tag">${t.tag}</span></div>
+      <div class="moves">
+        <button type="button" class="mv" data-id="${id}" data-dir="-1" aria-label="להעלות את ${t.tag} מקום אחד" ${i===0?"disabled":""}>${up}</button>
+        <button type="button" class="mv" data-id="${id}" data-dir="1" aria-label="להוריד את ${t.tag} מקום אחד" ${i===state.order.length-1?"disabled":""}>${down}</button>
+      </div>
+      <textarea data-ticket="${id}" aria-label="איך היית מטפל/ת ב${t.tag}" placeholder="איך היית מטפל/ת בפנייה הזו?"></textarea>`;
+    li.querySelector("textarea").value = state.tickets[id] || "";
+    list.appendChild(li);
+  });
+  if(movedId && focusDir){
+    const btn = list.querySelector(`.mv[data-id="${movedId}"][data-dir="${focusDir}"]`);
+    const alt = list.querySelector(`.mv[data-id="${movedId}"][data-dir="${-focusDir}"]`);
+    (btn && !btn.disabled ? btn : alt)?.focus();
+  }
+}
+list.addEventListener("click", e=>{
+  const b = e.target.closest(".mv"); if(!b) return;
+  const id = b.dataset.id, dir = +b.dataset.dir;
+  const i = state.order.indexOf(id), j = i + dir;
+  if(j < 0 || j >= state.order.length) return;
+  [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+  renderTickets(id, dir); save(); touch();
+});
+list.addEventListener("input", e=>{
+  const ta = e.target.closest("textarea[data-ticket]"); if(!ta) return;
+  state.tickets[ta.dataset.ticket] = ta.value; save(); touch(); update();
+});
+
+/* ===== fields ===== */
+function restoreFields(){
+  Object.entries(state.fields).forEach(([k,v])=>{
+    const els = form.elements[k];
+    if(!els) return;
+    if(els instanceof RadioNodeList){ [...els].forEach(r=>{ r.checked = (r.value === v); }); }
+    else els.value = v;
+  });
+}
+form.addEventListener("input", e=>{
+  const el = e.target;
+  if(!el.name || el.name === "_honey" || el.dataset.ticket) return;
+  state.fields[el.name] = el.value; save(); touch(); update();
+});
+form.addEventListener("change", e=>{
+  if(e.target.type === "radio"){ state.fields[e.target.name] = e.target.value; save(); touch(); update(); }
+});
+function touch(){ if(!state.startedAt){ state.startedAt = Date.now(); save(); } }
+
+/* ===== progress ===== */
+function words(s){ return (s||"").trim().split(/\s+/).filter(Boolean).length; }
+function isDone(q){
+  if(q === "q4") return state.order.every(id => (state.tickets[id]||"").trim().length > 0);
+  if(q === "q11") return !!state.fields.q11;
+  return ((state.fields[q]||"").trim().length > 0);
+}
+function update(){
+  let n = 0;
+  document.querySelectorAll(".q").forEach(box=>{
+    const q = box.dataset.q, d = isDone(q);
+    box.classList.toggle("done", d);
+    if(d) box.classList.remove("invalid");
+    if(d) n++;
+    const cc = box.querySelector(".cc");
+    if(cc){ const w = words(state.fields[q]); cc.textContent = w ? `${w} מילים` : ""; }
+  });
+  const total = document.querySelectorAll(".q").length;
+  document.getElementById("progNum").textContent = n;
+  document.getElementById("progTotal").textContent = total;
+  document.getElementById("progBar").style.width = (n/total*100) + "%";
+}
+
+/* ===== submit ===== */
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((v||"").trim()); }
+
+form.addEventListener("submit", async e=>{
+  e.preventDefault();
+  const sendErr = document.getElementById("sendErr");
+  sendErr.classList.remove("show");
+  if(form.elements._honey.value) return;
+
+  const name = (state.fields.name||"").trim();
+  const email = (state.fields.email||"").trim();
+  let firstBad = null;
+
+  const detailsOk = name && validEmail(email);
+  document.getElementById("detailsErr").classList.toggle("show", !detailsOk);
+  if(!detailsOk) firstBad = document.getElementById(name ? "email" : "name");
+
+  document.querySelectorAll(".q").forEach(box=>{
+    const ok = isDone(box.dataset.q);
+    box.classList.toggle("invalid", !ok);
+    if(!ok && !firstBad) firstBad = box;
+  });
+  if(firstBad){
+    firstBad.scrollIntoView({block:"start"});
+    const f = firstBad.matches("input,textarea") ? firstBad : firstBad.querySelector("textarea,input");
+    f?.focus({preventScroll:true});
+    return;
+  }
+
+  const mins = state.startedAt ? Math.max(1, Math.round((Date.now() - state.startedAt)/60000)) : null;
+  // עמודות קבועות, כדי שכל הגשה תיכנס לאותן עמודות בגיליון
+  const fields = [
+    ["שם מלא", name],
+    ["אימייל", email],
+    ["טלפון", (state.fields.phone||"").trim()],
+    ["זמן מילוי משוער (דקות)", mins || ""],
+    [QUESTIONS.q1, state.fields.q1.trim()],
+    [QUESTIONS.q2, state.fields.q2.trim()],
+    [QUESTIONS.q3, state.fields.q3.trim()],
+    ["4. סדר הטיפול בפניות", state.order.map(id => `פנייה ${TICKET_NUM[id]}`).join(" ← ")],
+    ...["a","b","c","d"].map(id => [`4. פנייה ${TICKET_NUM[id]}: ${TICKETS[id].text}`, state.tickets[id].trim()]),
+    ...["q5","q6","q7","q8","q9","q10","q11"].map(q => [QUESTIONS[q], state.fields[q].trim()])
+  ];
+  const payload = {
+    subject: `משימת גיוס – שירות לקוחות – ${name}`,
+    replyTo: email,
+    _honey: form.elements._honey.value,
+    fields
+  };
+
+  const btn = document.getElementById("sendBtn");
+  btn.disabled = true; btn.textContent = "שולח…";
+  try{
+    if(!/^https:\/\/script\.google\.com\//.test(ENDPOINT)) throw new Error("ENDPOINT לא הוגדר");
+    // בלי Content-Type מותאם: נשלח כ־text/plain, כך ש־Apps Script מקבל את הבקשה בלי בדיקת CORS מקדימה
+    const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(payload) });
+    const data = await res.json().catch(()=> ({}));
+    if(!res.ok || data.ok !== true) throw new Error(data.error || ("HTTP " + res.status));
+    try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+    document.getElementById("doneMsg").textContent = `תודה, ${name.split(" ")[0]}. נעבור על התשובות ונחזור אליך בהקדם.`;
+    document.body.classList.add("sent");
+    window.scrollTo(0,0);
+  }catch(err){
+    console.error("שליחת הטופס נכשלה:", err);
+    sendErr.textContent = "השליחה לא הצליחה. התשובות שמורות בדפדפן, אפשר לנסות שוב בעוד רגע. אם זה חוזר, כתבו ל־bars@arboxapp.com.";
+    sendErr.classList.add("show");
+    btn.disabled = false; btn.textContent = "שליחת התשובות";
+  }
+});
+
+/* ===== init ===== */
+load();
+restoreFields();
+renderTickets();
+update();
+if(Object.keys(state.fields).length || Object.values(state.tickets).some(Boolean)){
+  document.getElementById("saved").textContent = "שחזרנו את התשובות ששמרת קודם. אפשר להמשיך מאיפה שעצרת.";
+}
+</script>
+</body>
+</html>
